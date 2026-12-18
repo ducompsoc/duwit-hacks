@@ -1,8 +1,9 @@
 import { HashLink } from "@/components/hash-link"
 import { socialLinks } from "@/lib/about"
-import { contactEmail, eventVenue, eventWhenLabel } from "@/lib/site"
+import { contactEmail, eventVenue } from "@/lib/site"
 
 const pageLinks = [
+  { href: "/#countdown", label: "Countdown" },
   { href: "/#about", label: "About" },
   { href: "/#sponsors", label: "Sponsors" },
   { href: "/#mailinglist", label: "Mailing list" },
@@ -20,7 +21,7 @@ export function SiteFooter() {
       <div className="colophon-inner">
         <div className="colophon-brand">
           <p className="colophon-brand-mark">DUWiT Hacks</p>
-          <p className="colophon-brand-copy">Durham&apos;s women-in-tech hackathon · Edition III · {eventWhenLabel}</p>
+          <p className="colophon-brand-copy">Durham&apos;s women-in-tech hackathon · Edition III</p>
           <p className="colophon-venue">
             <span>{eventVenue.departments}</span>
             <span>{eventVenue.university}</span>

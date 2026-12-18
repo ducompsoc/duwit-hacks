@@ -5,7 +5,7 @@ export function MissionLog({ entries, onOpen }: { entries: ArchiveEntry[]; onOpe
   return (
     <section className="log" id="previous-hackathons" aria-labelledby="log-heading">
       <div className="log-inner">
-        <Reveal>
+        <Reveal behavior="section">
           <header className="page-band-head">
             <h2 id="log-heading" className="page-band-title">
               Previous Hackathons
@@ -32,7 +32,7 @@ export function MissionLog({ entries, onOpen }: { entries: ArchiveEntry[]; onOpe
 
             return (
               <li key={entry.year}>
-                <Reveal delay={index * 90}>
+                <Reveal behavior="panel" delay={index * 90}>
                   {entry.kind === "snapshot" ? (
                     <button type="button" className="log-entry" onClick={() => onOpen(entry.year)}>
                       {body}

@@ -7,6 +7,8 @@ const SCROLL_TO_KEY = "duwit-scroll-to"
 export const NAV_LOCK_EVENT = "duwit-nav-lock"
 export const NAV_UNLOCK_EVENT = "duwit-nav-unlock"
 
+export type NavLockDetail = { targetId: string }
+
 let programmatic = false
 let finishGeneration = 0
 let finishTimer = 0
@@ -17,12 +19,12 @@ export function isProgrammaticScroll() {
   return programmatic
 }
 
-export function beginProgrammaticScroll() {
+export function beginProgrammaticScroll(navTargetId: string) {
   programmatic = true
   finishGeneration += 1
   window.cancelAnimationFrame(scrollFrame)
   window.clearTimeout(finishTimer)
-  window.dispatchEvent(new Event(NAV_LOCK_EVENT))
+  window.dispatchEvent(new CustomEvent<NavLockDetail>(NAV_LOCK_EVENT, { detail: { targetId: navTargetId } }))
 }
 
 function finishProgrammatic(generation: number) {
@@ -42,9 +44,9 @@ function scrollPaddingTop() {
   return Number.isFinite(value) ? value : 0
 }
 
-function animateScrollTo(top: number) {
+function animateScrollTo(top: number, navTargetId: string) {
   const target = Math.max(0, top)
-  beginProgrammaticScroll()
+  beginProgrammaticScroll(navTargetId)
   const generation = finishGeneration
   const reduce = prefersReducedMotion()
   const start = window.scrollY
@@ -106,12 +108,12 @@ export function clearHomeScroll() {
 export function scrollToId(id: string) {
   const node = document.getElementById(id)
   if (!node) return false
-  animateScrollTo(window.scrollY + node.getBoundingClientRect().top - scrollPaddingTop())
+  animateScrollTo(window.scrollY + node.getBoundingClientRect().top - scrollPaddingTop(), id)
   return true
 }
 
 export function scrollHomeTop() {
-  animateScrollTo(0)
+  animateScrollTo(0, "home")
 }
 
 export function scrollPageTop() {
