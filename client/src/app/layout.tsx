@@ -2,7 +2,7 @@ import { Analytics } from "@/components/analytics"
 import { KeyboardPageScroll } from "@/components/keyboard-page-scroll"
 import { MLHBanner } from "@/components/mlh-banner"
 import { SiteNav } from "@/components/site-nav"
-import { contactEmail, eventVenue, eventWhenLabel, siteDescription } from "@/lib/site"
+import { contactEmail, eventEndDate, eventStartDate, eventVenue, eventWhenLabel, siteDescription } from "@/lib/site"
 import type { Metadata } from "next"
 import { Orbitron, Outfit, Share_Tech_Mono } from "next/font/google"
 import "./globals.css"
@@ -75,8 +75,8 @@ const siteJsonLd = {
         name: "DUWiT Hacks",
         url: "https://duwithacks.com",
       },
-      startDate: "2027-02-01",
-      endDate: "2027-02-03",
+      startDate: eventStartDate,
+      endDate: eventEndDate,
       additionalProperty: {
         "@type": "PropertyValue",
         name: "scheduleNote",

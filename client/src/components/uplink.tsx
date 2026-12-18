@@ -221,9 +221,8 @@ export function Uplink() {
                 </p>
               ) : null}
               <p id="uplink-note" className="uplink-notice">
-                We&apos;ll use your details to send you updates about the event and manage registration when
-                applications open. See our <Link href="/privacy">Privacy Policy</Link> for how we use and protect your
-                data.
+                We&apos;ll use your details to send you updates about the event, including when ticket registration
+                opens. See our <Link href="/privacy">Privacy Policy</Link> for how we use and protect your data.
               </p>
             </form>
           )}

@@ -1,15 +1,17 @@
-export const siteDescription =
-  "DUWiT Hacks III - the UK's first student-led hackathon for women in tech. Early March 2027 (date to be confirmed)."
+export const eventStartDate = "2027-02-20"
+export const eventEndDate = "2027-02-21"
+
+export const eventWhenLabel = "20-21 February 2027"
+
+export const siteDescription = `DUWiT Hacks III - the UK's first student-led hackathon for women in tech. ${eventWhenLabel}.`
 
 export const mailingListDescription =
-  "Sign up for updates about DUWiT Hacks 2027 - dates, registration, and news from the team."
+  "Join the list to hear when ticket registration opens and get news about DUWiT Hacks 2027 from the team."
 
 export const mailingListNavLabel = "Mailing list"
 
 /** Set to true when the blog is ready to go live */
 export const blogEnabled = false
-
-export const eventWhenLabel = "Early March 2027 (date to be confirmed)"
 
 export const eventVenue = {
   departments: "Department of Mathematical Sciences & Department of Computer Science",

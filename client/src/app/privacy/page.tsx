@@ -26,8 +26,8 @@ export default function PrivacyPage() {
 
       <h2>Why we collect it</h2>
       <p>
-        We use these details to send you updates about DUWiT Hacks 2027 and to manage event registration when
-        applications open. We do not add you to unrelated mailing lists.
+        We use these details to send you updates about DUWiT Hacks 2027, including when ticket registration opens. We do
+        not add you to unrelated mailing lists.
       </p>
 
       <h2>Who stores it</h2>
