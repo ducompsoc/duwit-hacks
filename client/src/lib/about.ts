@@ -48,7 +48,7 @@ export const storyChapters: readonly StoryChapter[] = [
     id: "expect",
     title: "What to expect",
     paragraphs: [
-      "20-21 February 2027 — two days, one mission control. Expect team-based hackathon tracks, career workshops run by women actually working in the roles you're aiming for, 1:1s with sponsor engineers and recruiters, and — a DUWiT Hacks tradition now — a midnight donut run and bracelet making to get everyone through the small hours. Whether you're writing your first line of code or your fiftieth project, you'll leave with something built, a portfolio piece worth showing, and a network that didn't exist forty-eight hours earlier.",
+      "Two days, one mission control. Expect team-based hackathon tracks, career workshops run by women actually working in the roles you're aiming for, 1:1s with sponsor engineers and recruiters, and — a DUWiT Hacks tradition now — a midnight donut run and bracelet making to get everyone through the small hours. Whether you're writing your first line of code or your fiftieth project, you'll leave with something built, a portfolio piece worth showing, and a network that didn't exist forty-eight hours earlier.",
     ],
   },
   {
@@ -71,5 +71,5 @@ export const forSponsors = {
 export const forAttendees = {
   id: "attendees",
   title: "For attendees",
-  body: "No matter your experience level, DUWiT Hacks is built for you to show up, build something real, and leave with a foothold in the industry — mentors, sponsors, workshops, and a room full of women who've got your back. 20-21 February 2027. Ticket will be released soon — join our mailing list to be first in line.",
+  body: "No matter your experience level, DUWiT Hacks is built for you to show up, build something real, and leave with a foothold in the industry — mentors, sponsors, workshops, and a room full of women who've got your back. Tickets will be released soon — join our mailing list to be first in line.",
 } as const
