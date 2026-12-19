@@ -3,7 +3,6 @@ import { socialLinks } from "@/lib/about"
 import { contactEmail, eventVenue } from "@/lib/site"
 
 const pageLinks = [
-  { href: "/#countdown", label: "Countdown" },
   { href: "/#about", label: "About" },
   { href: "/#sponsors", label: "Sponsors" },
   { href: "/#mailinglist", label: "Mailing list" },
