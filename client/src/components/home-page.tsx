@@ -1,7 +1,6 @@
 "use client"
 
 import { ArchiveExplorer } from "@/components/archive-explorer"
-import { CountdownSection } from "@/components/countdown-section"
 import { LaunchSequence } from "@/components/launch-sequence"
 import { MailingListSection } from "@/components/mailing-list-section"
 import { MissionLog } from "@/components/mission-log"
@@ -56,7 +55,6 @@ export function HomePage({ initialArchiveYear = null }: { initialArchiveYear?: n
     <>
       <main className="page">
         <LaunchSequence />
-        <CountdownSection />
         <StorySections />
         <SponsorsSection />
         <MailingListSection />

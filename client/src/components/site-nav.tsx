@@ -7,14 +7,13 @@ import { useEffect, useRef, useState } from "react"
 
 const links = [
   { href: "/", id: "home", label: "Home" },
-  { href: "/#countdown", id: "countdown", label: "Countdown" },
   { href: "/#about", id: "about", label: "About" },
   { href: "/#sponsors", id: "sponsors", label: "Sponsors" },
   { href: "/#mailinglist", id: "mailinglist", label: "Mailing list" },
   { href: "/#previous-hackathons", id: "previous-hackathons", label: "Previous Hackathons" },
 ] as const
 
-const scrollSectionIds = ["countdown", "about", "sponsors", "mailinglist", "previous-hackathons"] as const
+const scrollSectionIds = ["about", "sponsors", "mailinglist", "previous-hackathons"] as const
 
 export function SiteNav() {
   const pathname = usePathname()

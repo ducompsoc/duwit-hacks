@@ -1,10 +1,3 @@
-export const eventStartDate = "2027-02-20"
-export const eventEndDate = "2027-02-21"
-
-export const eventCountdownIso = "2027-02-20T09:00:00+00:00"
-
-export const eventWhenLabel = "20-21 February 2027"
-
 export const siteDescription = "DUWiT Hacks III — the UK's first student-led hackathon for women in tech."
 
 export const mailingListDescription =
