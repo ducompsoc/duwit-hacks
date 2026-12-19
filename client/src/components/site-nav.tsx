@@ -1,18 +1,20 @@
 "use client"
 
 import { HashLink } from "@/components/hash-link"
+import { NAV_LOCK_EVENT, NAV_UNLOCK_EVENT, type NavLockDetail, isProgrammaticScroll } from "@/lib/scroll"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 const links = [
   { href: "/", id: "home", label: "Home" },
+  { href: "/#countdown", id: "countdown", label: "Countdown" },
   { href: "/#about", id: "about", label: "About" },
   { href: "/#sponsors", id: "sponsors", label: "Sponsors" },
   { href: "/#mailinglist", id: "mailinglist", label: "Mailing list" },
   { href: "/#previous-hackathons", id: "previous-hackathons", label: "Previous Hackathons" },
 ] as const
 
-const scrollSectionIds = ["about", "sponsors", "mailinglist", "previous-hackathons"] as const
+const scrollSectionIds = ["countdown", "about", "sponsors", "mailinglist", "previous-hackathons"] as const
 
 export function SiteNav() {
   const pathname = usePathname()
@@ -23,41 +25,67 @@ export function SiteNav() {
     setOpen(false)
   }, [pathname])
 
+  const navLockTargetRef = useRef<string | null>(null)
+
   useEffect(() => {
     if (pathname !== "/") {
       setActive(null)
+      navLockTargetRef.current = null
       return
     }
 
-    const nodes = scrollSectionIds
-      .map((id) => document.getElementById(id))
-      .filter((node): node is HTMLElement => Boolean(node))
-
     const atHero = () => window.scrollY < window.innerHeight * 0.45
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (atHero()) {
-          setActive("home")
-          return
-        }
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible?.target.id) setActive(visible.target.id)
-      },
-      { rootMargin: "-28% 0px -52% 0px", threshold: [0.08, 0.2, 0.4, 0.7] },
-    )
-
-    const onScroll = () => {
-      if (atHero()) setActive("home")
+    const scrollPaddingTop = () => {
+      const value = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      return Number.isFinite(value) ? value : 0
     }
 
-    for (const node of nodes) observer.observe(node)
-    window.addEventListener("scroll", onScroll, { passive: true })
+    const sectionTop = (node: HTMLElement) => node.getBoundingClientRect().top + window.scrollY
+
+    const updateActive = () => {
+      if (navLockTargetRef.current ?? isProgrammaticScroll()) return
+
+      if (atHero()) {
+        setActive("home")
+        return
+      }
+
+      const reference = window.scrollY + scrollPaddingTop() + 4
+      let next: (typeof scrollSectionIds)[number] = scrollSectionIds[0]
+
+      for (const id of scrollSectionIds) {
+        const node = document.getElementById(id)
+        if (!node) continue
+        if (sectionTop(node) <= reference) next = id
+        else break
+      }
+
+      setActive(next)
+    }
+
+    const onNavLock = (event: Event) => {
+      const targetId = (event as CustomEvent<NavLockDetail>).detail?.targetId
+      if (!targetId) return
+      navLockTargetRef.current = targetId
+      setActive(targetId)
+    }
+
+    const onNavUnlock = () => {
+      navLockTargetRef.current = null
+      updateActive()
+    }
+
+    updateActive()
+    window.addEventListener("scroll", updateActive, { passive: true })
+    window.addEventListener("resize", updateActive)
+    window.addEventListener(NAV_LOCK_EVENT, onNavLock)
+    window.addEventListener(NAV_UNLOCK_EVENT, onNavUnlock)
     return () => {
-      observer.disconnect()
-      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("scroll", updateActive)
+      window.removeEventListener("resize", updateActive)
+      window.removeEventListener(NAV_LOCK_EVENT, onNavLock)
+      window.removeEventListener(NAV_UNLOCK_EVENT, onNavUnlock)
     }
   }, [pathname])
 

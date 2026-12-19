@@ -1,6 +1,7 @@
 "use client"
 
 import { ArchiveExplorer } from "@/components/archive-explorer"
+import { CountdownSection } from "@/components/countdown-section"
 import { LaunchSequence } from "@/components/launch-sequence"
 import { MailingListSection } from "@/components/mailing-list-section"
 import { MissionLog } from "@/components/mission-log"
@@ -8,13 +9,7 @@ import { SiteFooter } from "@/components/site-footer"
 import { SponsorsSection } from "@/components/sponsors-section"
 import { StorySections } from "@/components/story-sections"
 import { archives } from "@/lib/archives"
-import {
-  beginProgrammaticScroll,
-  clearHomeScroll,
-  endProgrammaticScroll,
-  peekHomeScroll,
-  scrollToId,
-} from "@/lib/scroll"
+import { clearHomeScroll, endProgrammaticScroll, peekHomeScroll, scrollToId } from "@/lib/scroll"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -26,7 +21,6 @@ export function HomePage({ initialArchiveYear = null }: { initialArchiveYear?: n
   useEffect(() => {
     const id = peekHomeScroll()
     if (!id) return
-    beginProgrammaticScroll()
     let cancelled = false
     let attempts = 0
     let timer = 0
@@ -62,6 +56,7 @@ export function HomePage({ initialArchiveYear = null }: { initialArchiveYear?: n
     <>
       <main className="page">
         <LaunchSequence />
+        <CountdownSection />
         <StorySections />
         <SponsorsSection />
         <MailingListSection />

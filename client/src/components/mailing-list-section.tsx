@@ -6,7 +6,7 @@ export function MailingListSection() {
   return (
     <section className="page-band mailing-list-band" id="mailinglist" aria-labelledby="mailinglist-heading">
       <div className="mailing-list-band-inner">
-        <Reveal>
+        <Reveal behavior="panel">
           <header className="mailing-list-band-head">
             <p className="mailing-list-band-kicker">DUWiT Hacks III · {editionThemeTitle}</p>
             <h2 id="mailinglist-heading" className="page-band-title mailing-list-band-title">
@@ -15,7 +15,7 @@ export function MailingListSection() {
             <p className="page-band-lead mailing-list-band-lead">{forAttendees.body}</p>
           </header>
         </Reveal>
-        <Reveal delay={120}>
+        <Reveal behavior="panel" delay={120}>
           <div className="mailing-list-band-form">
             <Uplink />
           </div>
